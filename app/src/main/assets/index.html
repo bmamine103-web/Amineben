@@ -1,33 +1,23 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Amine Ben</title><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10233f"><title>Amine Ben</title><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <style>
-body{font-family:Arial,sans-serif;background:#f3f6fb;margin:0;padding:22px;color:#172033}
-main{max-width:680px;margin:auto;background:white;padding:22px;border-radius:18px;box-shadow:0 4px 20px #0001}
-h1{text-align:center;color:#2457a6;margin:8px 0} .ab{margin:auto;background:#2457a6;color:white;border-radius:16px;width:58px;height:58px;display:grid;place-items:center;font-weight:bold;font-size:24px}
-textarea{width:100%;box-sizing:border-box;min-height:100px;padding:12px;border:1px solid #ccd5e2;border-radius:10px;font-size:17px}
-button{border:0;background:#2457a6;color:white;padding:11px 16px;border-radius:9px;margin:6px;cursor:pointer;font-size:15px}
-.result{direction:ltr;text-align:left;background:#eef2f8;padding:12px;border-radius:9px;margin:8px 0;word-break:break-all}
-small{color:#64748b}
-</style></head><body><main><div class="ab">AB</div><h1>Amine Ben</h1><p>محول الرموز</p>
-<textarea id="source" placeholder="أدخل الرمز هنا..."></textarea><div><button onclick="convertInput()">تحويل النص</button><button onclick="copyAll()">نسخ الكل</button></div>
-<hr><p>تحويل الرموز من صورة</p><input id="photo" type="file" accept="image/*"><button onclick="readImage()">استخراج وتحويل الصورة</button><p id="status"><small></small></p><div id="results"></div>
+:root{--navy:#10233f;--blue:#2457a6;--teal:#31d6c4;--ink:#17263c;--muted:#6d7b91}
+*{box-sizing:border-box}body{margin:0;padding:22px 14px 40px;font-family:Arial,Tahoma,sans-serif;background:linear-gradient(145deg,#eaf2fb,#f7f9fc 52%,#e8f7f6);color:var(--ink);min-height:100vh}
+main{max-width:720px;margin:auto}.hero{background:linear-gradient(125deg,#10233f,#1d477c 70%,#168d91);color:white;padding:26px 22px;border-radius:24px;box-shadow:0 16px 35px #10233f30}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:60px;height:60px;border-radius:18px;background:linear-gradient(145deg,#31d6c4,#138d9d);display:grid;place-items:center;font-size:24px;font-weight:900;color:#10233f;box-shadow:0 7px 18px #071a2e55}
+h1{font-size:25px;margin:0 0 5px}.tagline{margin:0;color:#d7e8f8}.hero p:last-child{color:#dceaf7;font-size:13px;margin:18px 0 0}
+.card{background:white;border:1px solid #e7edf5;border-radius:20px;padding:20px;margin-top:16px;box-shadow:0 8px 24px #203b5b0b}.card h2{font-size:18px;margin:0 0 8px;color:var(--navy)}.desc{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.7}
+textarea{width:100%;min-height:116px;resize:vertical;border:1.5px solid #d9e2ed;border-radius:14px;padding:14px;font-size:16px;outline:none;background:#fbfdff;color:#14243b;direction:auto}
+input[type=file]{width:100%;padding:12px;background:#f7faff;border:1px dashed #b9c9dc;border-radius:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}button{border:0;border-radius:12px;padding:12px 17px;font-weight:700;font-size:14px;cursor:pointer}.primary{background:linear-gradient(110deg,#2457a6,#168d91);color:white;box-shadow:0 5px 12px #2457a633}.secondary{background:#eaf2fb;color:#1b477e}.copy{background:#dff8f4;color:#087d76;padding:8px 13px}
+#status{font-size:13px;color:#168d91;margin:12px 0 0;min-height:18px}.result{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f3f7fc;border:1px solid #e4ebf4;padding:12px;border-radius:13px;margin-top:9px;direction:ltr;text-align:left}.result span{font-family:monospace;font-size:16px;word-break:break-all;color:#10233f}.empty{text-align:center;color:#91a0b2;padding:14px;font-size:13px}.footer{text-align:center;color:#91a0b2;font-size:12px;margin:18px 0 0}
+</style></head><body><main><header class="hero"><div class="brand"><div class="logo">AB</div><div><h1>Amine Ben</h1><p class="tagline">محول الرموز الذكي</p></div></div><p>حوّل الرموز بسرعة، أو استخرجها مباشرة من صورة.</p></header>
+<section class="card"><h2>✦ تحويل النص</h2><p class="desc">أدخل الرمز أو النص الذي تريد تحويله، ثم اضغط على تحويل.</p><textarea id="source" placeholder="اكتب الرمز هنا..." spellcheck="false"></textarea><div class="actions"><button class="primary" onclick="convertInput()">تحويل الآن</button><button class="secondary" onclick="clearAll()">مسح</button><button class="secondary" onclick="copyAll()">نسخ الكل</button></div><div id="results"><div class="empty">ستظهر النتيجة هنا</div></div></section>
+<section class="card"><h2>▧ استخراج الرموز من صورة</h2><p class="desc">اختر صورة تحتوي على الرموز، وسيحاول التطبيق قراءتها وتحويل كل رمز على حدة.</p><input id="photo" type="file" accept="image/*"><div class="actions"><button class="primary" onclick="readImage()">قراءة الصورة وتحويلها</button></div><p id="status"></p></section><p class="footer">AMINE BEN · CODE CONVERTER</p></main>
 <script>
-let outputs=[];
-function convert(s){
- s=s.replace(/_/g,'').replace(/fh/gi,'§wlan§').toLowerCase();
- const map={'0':'f','1':'e','2':'d','3':'c','4':'b','5':'a','6':'9','7':'8','8':'7','9':'6','a':'5','b':'4','c':'3','d':'2','e':'1','f':'0'};
- return s.split('§wlan§').map(part=>part.split('').map(ch=>map[ch]??ch).join('')).join('wlan').toLowerCase();
-}
-function show(items){outputs=items;const root=document.getElementById('results');root.innerHTML='';
- items.forEach((v,i)=>{const d=document.createElement('div');d.className='result';const t=document.createElement('span');t.textContent=v;const b=document.createElement('button');b.textContent='نسخ';b.onclick=()=>copy(v);d.append(t,b);root.append(d);});
-}
+let outputs=[];function convert(s){s=s.replace(/_/g,'').replace(/fh/gi,'§wlan§').toLowerCase();const map={'0':'f','1':'e','2':'d','3':'c','4':'b','5':'a','6':'9','7':'8','8':'7','9':'6','a':'5','b':'4','c':'3','d':'2','e':'1','f':'0'};return s.split('§wlan§').map(part=>part.split('').map(ch=>map[ch]??ch).join('')).join('wlan').toLowerCase();}
+function show(items){outputs=items;const root=document.getElementById('results');root.innerHTML='';if(!items.length){root.innerHTML='<div class="empty">لم يتم العثور على رموز</div>';return;}items.forEach(v=>{const d=document.createElement('div');d.className='result';const t=document.createElement('span');t.textContent=v;const b=document.createElement('button');b.className='copy';b.textContent='نسخ';b.onclick=()=>copy(v);d.append(t,b);root.append(d);});}
 function copy(v){if(window.Android)Android.copyText(v);else if(navigator.clipboard)navigator.clipboard.writeText(v).catch(()=>{});}
-function convertInput(){const v=convert(document.getElementById('source').value.trim());show(v?[v]:[]);}
-function copyAll(){copy(outputs.join('\n'));}
-async function readImage(){const f=document.getElementById('photo').files[0];if(!f){alert('اختر صورة أولاً');return;}
- document.getElementById('status').textContent='جارٍ قراءة الصورة...';
- try{const r=await Tesseract.recognize(f,'eng');const tokens=(r.data.text.match(/[A-Fa-f0-9_]+/g)||[]).filter(x=>x.length>1);show(tokens.map(convert));document.getElementById('status').textContent='انتهى الاستخراج';}
- catch(e){document.getElementById('status').textContent='تعذرت قراءة الصورة. تحقق من اتصال الإنترنت.';}
-}
-</script></main></body></html>
+function convertInput(){let s=document.getElementById('source').value.trim();show(s?[convert(s)]:[]);}function copyAll(){if(outputs.length)copy(outputs.join('\n'));}
+function clearAll(){document.getElementById('source').value='';outputs=[];document.getElementById('results').innerHTML='<div class="empty">ستظهر النتيجة هنا</div>';document.getElementById('status').textContent='';}
+async function readImage(){let f=document.getElementById('photo').files[0];if(!f){document.getElementById('status').textContent='اختر صورة أولاً';return;}document.getElementById('status').textContent='جارٍ قراءة الصورة...';try{let r=await Tesseract.recognize(f,'eng');let tokens=(r.data.text.match(/[A-Za-z0-9_]+/g)||[]).filter(x=>x.length>1);show(tokens.map(convert));document.getElementById('status').textContent='اكتمل استخراج النص وتحويله';}catch(e){document.getElementById('status').textContent='تعذرت قراءة الصورة. تحقق من اتصال الإنترنت.';}}
+</script></body></html>
