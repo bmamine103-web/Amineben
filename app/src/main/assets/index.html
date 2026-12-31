@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amine Ben</title><script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+body{font-family:Arial,sans-serif;background:#f3f6fb;margin:0;padding:22px;color:#172033}
+main{max-width:680px;margin:auto;background:white;padding:22px;border-radius:18px;box-shadow:0 4px 20px #0001}
+h1{text-align:center;color:#2457a6;margin:8px 0} .ab{margin:auto;background:#2457a6;color:white;border-radius:16px;width:58px;height:58px;display:grid;place-items:center;font-weight:bold;font-size:24px}
+textarea{width:100%;box-sizing:border-box;min-height:100px;padding:12px;border:1px solid #ccd5e2;border-radius:10px;font-size:17px}
+button{border:0;background:#2457a6;color:white;padding:11px 16px;border-radius:9px;margin:6px;cursor:pointer;font-size:15px}
+.result{direction:ltr;text-align:left;background:#eef2f8;padding:12px;border-radius:9px;margin:8px 0;word-break:break-all}
+small{color:#64748b}
+</style></head><body><main><div class="ab">AB</div><h1>Amine Ben</h1><p>محول الرموز</p>
+<textarea id="source" placeholder="أدخل الرمز هنا..."></textarea><div><button onclick="convertInput()">تحويل النص</button><button onclick="copyAll()">نسخ الكل</button></div>
+<hr><p>تحويل الرموز من صورة</p><input id="photo" type="file" accept="image/*"><button onclick="readImage()">استخراج وتحويل الصورة</button><p id="status"><small></small></p><div id="results"></div>
+<script>
+let outputs=[];
+function convert(s){
+ s=s.replace(/_/g,'').replace(/fh/gi,'§wlan§').toLowerCase();
+ const map={'0':'f','1':'e','2':'d','3':'c','4':'b','5':'a','6':'9','7':'8','8':'7','9':'6','a':'5','b':'4','c':'3','d':'2','e':'1','f':'0'};
+ return s.split('§wlan§').map(part=>part.split('').map(ch=>map[ch]??ch).join('')).join('wlan').toLowerCase();
+}
+function show(items){outputs=items;const root=document.getElementById('results');root.innerHTML='';
+ items.forEach((v,i)=>{const d=document.createElement('div');d.className='result';const t=document.createElement('span');t.textContent=v;const b=document.createElement('button');b.textContent='نسخ';b.onclick=()=>copy(v);d.append(t,b);root.append(d);});
+}
+function copy(v){if(window.Android)Android.copyText(v);else if(navigator.clipboard)navigator.clipboard.writeText(v).catch(()=>{});}
+function convertInput(){const v=convert(document.getElementById('source').value.trim());show(v?[v]:[]);}
+function copyAll(){copy(outputs.join('\n'));}
+async function readImage(){const f=document.getElementById('photo').files[0];if(!f){alert('اختر صورة أولاً');return;}
+ document.getElementById('status').textContent='جارٍ قراءة الصورة...';
+ try{const r=await Tesseract.recognize(f,'eng');const tokens=(r.data.text.match(/[A-Fa-f0-9_]+/g)||[]).filter(x=>x.length>1);show(tokens.map(convert));document.getElementById('status').textContent='انتهى الاستخراج';}
+ catch(e){document.getElementById('status').textContent='تعذرت قراءة الصورة. تحقق من اتصال الإنترنت.';}
+}
+</script></main></body></html>
